@@ -111,6 +111,8 @@ def _check_credentials_file_permissions(path: Path, *, platform: str | None = No
     if platform == "nt":
         # Reuse the established SID-based check, not localized icacls text.
         from .mcp_stdio import _check_windows_token_acl
+import utils.transport
+import utils.session
         try:
             _check_windows_token_acl(path)
         except (ValueError, OSError) as exc:
